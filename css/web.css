@@ -1,0 +1,19 @@
+/* شريط نسخة الويب التجريبية */
+:root { --web-bar-h: 0px; }
+.has-web-bar { --web-bar-h: 34px; }
+.web-bar {
+  position: fixed; inset: 0 0 auto; z-index: 60; height: var(--web-bar-h);
+  display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 12px;
+  background: #c98a12; color: #1d1405; font-size: 13px; line-height: 1.3; text-align: center;
+}
+.web-bar button { flex: none; height: 24px; padding: 0 10px; border: 1px solid rgb(0 0 0 / .25); border-radius: 6px; background: rgb(255 255 255 / .35); color: inherit; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.web-bar button:hover { background: rgb(255 255 255 / .55); }
+.has-web-bar body { padding-top: var(--web-bar-h); }
+.has-web-bar .sidebar { top: var(--web-bar-h); }
+.has-web-bar .appbar { top: var(--web-bar-h); }
+.has-web-bar .login-page { min-height: calc(100dvh - var(--web-bar-h)); }
+@media (max-width: 600px) {
+  .has-web-bar { --web-bar-h: 52px; }
+  .web-bar { font-size: 12px; gap: 8px; }
+}
+@media print { .web-bar { display: none; } .has-web-bar body { padding-top: 0; } }

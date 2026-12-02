@@ -1,0 +1,45 @@
+/*
+  الرموز التصميمية (Design Tokens)
+  VOICE: رسمي، هادئ، مؤسسي — كاستمارة قضائية مطبوعة بعناية.
+  IDEA: صحيفة قيد رسمية في سجل النيابة: ترويسة داكنة، أقسام مرقومة بخط فاصل، ختم بسيط.
+  PICTURE: النموذج نفسه هو الصورة: عمود واحد هادئ تحت ترويسة.
+  COLOUR & TYPE: أزرق بترولي عميق + ورق أبيض دافئ + أحمر الختم للتأكيد النادر؛ IBM Plex Sans Arabic.
+  LAYOUT: ترويسة بعرض الشاشة، صفحة 860px، أقسام بفواصل، أزرار في الأسفل.
+*/
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#f3f2ee, #0e1416);
+  --surface: light-dark(#ffffff, #151e21);
+  --surface-2: light-dark(#f8f7f4, #1a2427);
+  --ink: light-dark(#15232a, #e7ecec);
+  --muted: light-dark(#56646b, #9db0b4);
+  --line: light-dark(#dedcd4, #2b383c);
+  --line-strong: light-dark(#c9c7bd, #3a4a4f);
+
+  --primary: light-dark(#124656, #62b2c4);
+  --primary-hover: light-dark(#0d3744, #7cc3d3);
+  --primary-ink: light-dark(#ffffff, #06161a);
+  --primary-soft: light-dark(#e7f0f2, #14323a);
+
+  --band: light-dark(#0f3946, #0a2229);
+  --band-2: light-dark(#0c2f3a, #081b21);
+  --band-ink: #eef4f5;
+  --band-muted: #a9c3c9;
+
+  --seal: light-dark(#8a2b2b, #e0938b);
+  --danger: light-dark(#b3261e, #ff8f86);
+  --danger-soft: light-dark(#fcefee, #3a1a18);
+  --success: light-dark(#1d6a44, #82d6a7);
+  --success-soft: light-dark(#e9f5ee, #143224);
+
+  --radius: 10px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgb(16 24 28 / .05), 0 8px 28px rgb(16 24 28 / .06);
+  --focus: 0 0 0 3px light-dark(rgb(18 70 86 / .25), rgb(98 178 196 / .38));
+
+  --font: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }

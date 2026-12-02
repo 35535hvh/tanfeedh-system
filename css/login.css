@@ -1,0 +1,74 @@
+/* ===== واجهة تسجيل الدخول ===== */
+.login-page {
+  position: relative; min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center; padding: 32px 16px;
+  background: radial-gradient(120% 80% at 50% 0%, #17566a 0%, var(--band) 45%, var(--band-2) 100%);
+  overflow: hidden; isolation: isolate;
+}
+/* نقش هندسي هادئ (نجمة ثمانية متكررة) */
+.login-bg {
+  position: absolute; inset: 0; z-index: -1; opacity: .09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Cpath d='M36 14l6.4 15.6L58 36l-15.6 6.4L36 58l-6.4-15.6L14 36l15.6-6.4z'/%3E%3Cpath d='M20.4 20.4h31.2v31.2H20.4z' transform='rotate(45 36 36)'/%3E%3Cpath d='M20.4 20.4h31.2v31.2H20.4z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+  mask-image: radial-gradient(90% 70% at 50% 40%, #000 30%, transparent 85%);
+}
+.login-page::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 4px; background: var(--seal); z-index: -1;
+}
+.login-main { width: 100%; display: grid; place-items: center; }
+
+.login-card {
+  width: min(100%, 440px);
+  background: var(--surface); color: var(--ink);
+  border-radius: 16px; padding: clamp(28px, 6vw, 44px) clamp(22px, 6vw, 40px) 24px;
+  box-shadow: 0 30px 80px rgb(0 0 0 / .35), 0 2px 6px rgb(0 0 0 / .15);
+  text-align: center; animation: cardIn .5s var(--ease) both;
+}
+.logo-slot {
+  width: 88px; height: 88px; margin: 0 auto 18px; border-radius: 50%;
+  display: grid; place-items: center; position: relative;
+  background: var(--primary-soft); color: var(--primary);
+  box-shadow: 0 0 0 1px var(--line), 0 0 0 6px var(--surface), 0 0 0 7px var(--line);
+}
+.logo-slot svg { width: 44px; height: 44px; stroke-width: 1.4; }
+.logo-img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+.login-card h1 { font-size: clamp(21px, 4.6vw, 25px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+.login-org { margin-top: 6px; color: var(--muted); font-size: 15px; }
+
+.login-form { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; gap: 18px; text-align: start; }
+.login-form input[dir=ltr] { text-align: right; letter-spacing: normal; }
+.login-form input#userId { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+
+.control.has-action input { padding-inline-end: 48px; }
+.control.has-action input[dir=ltr] { padding-left: 48px; }
+.pw-toggle {
+  position: absolute; inset-inline-end: 4px; top: 50%; translate: 0 -50%;
+  width: 40px; height: 40px; display: grid; place-items: center;
+  border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer;
+}
+.pw-toggle:hover { color: var(--primary); background: var(--primary-soft); }
+.pw-toggle:focus-visible { outline: none; box-shadow: var(--focus); }
+.pw-toggle .i-hide, .pw-toggle[aria-pressed="true"] .i-show { display: none; }
+.pw-toggle[aria-pressed="true"] .i-hide { display: block; }
+
+.login-alert {
+  display: flex; gap: 10px; align-items: center; padding: 12px 14px;
+  border-radius: var(--radius-sm); background: var(--danger-soft); color: var(--danger);
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); font-size: 14px; font-weight: 500;
+}
+.login-alert[hidden] { display: none; }
+.login-alert.shake { animation: shake .35s var(--ease); }
+
+.btn-block { width: 100%; margin-top: 4px; height: 50px; }
+.btn.loading svg { animation: pulse .8s ease-in-out infinite alternate; }
+
+.login-foot {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 22px; font-size: 13px; color: var(--muted);
+}
+.login-foot svg { width: 16px; height: 16px; }
+
+@keyframes cardIn { from { opacity: 0; translate: 0 14px; } }
+@keyframes shake { 25% { translate: -5px 0; } 50% { translate: 4px 0; } 75% { translate: -2px 0; } }
+
+.noscript { padding: 24px; text-align: center; }
